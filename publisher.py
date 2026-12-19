@@ -17,7 +17,7 @@ def read_cpu_temp():
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
-    client.publish("raspberrypi/status", "online", retain=True)
+    client.publish("raspberrypi/status", "onlin.3e", retain=True)
 
 client = mqtt.Client(client_id=CLIENT_ID)
 client.on_connect = on_connect
