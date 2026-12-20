@@ -3,7 +3,6 @@ import json
 
 BROKER = "localhost"
 PORT = 1883
-TOPIC = "raspberrypi/commands/#"
 CLIENT_ID = "pi-subcriber-01"
 
 

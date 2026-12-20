@@ -3,7 +3,7 @@ import time
 import json
 from datetime import datetime
 
-BROKER = "localhost"        # or IP of your MQTT broker
+BROKER = "192.168.1.4"        # or IP of your MQTT broker
 PORT = 1883
 TOPIC = "raspberrypi/sensors/temperature"
 CLIENT_ID = "pi-publisher-01"
