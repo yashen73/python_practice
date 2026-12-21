@@ -1,13 +1,15 @@
 import paho.mqtt.client as mqtt
 import json
 
-BROKER = "192.168.1.4"
-PORT = 1884
-CLIENT_ID = "pisubcriber01"
-TOPIC = "raspberrypi/sensors/temperature/#"
+from torch.xpu import device_of
 
-def on_connect(client, userdata, flags, rc):
-    print(f"Connected with result code {rc}")
+BROKER = "127.0.0.1"
+PORT = 1883
+CLIENT_ID = "pisubcriber01"
+TOPIC = "raspberrypi/sensors/#"
+
+def on_connect(client, userdata, flags,  reason_code, properties):
+    print(f"Connected with result code {reason_code}")
     client.subscribe(TOPIC, qos=1)
 
 def on_message(client, userdata, msg):
@@ -24,12 +26,18 @@ def on_message(client, userdata, msg):
             temp = data.get("temperature")
             time = data.get("timestamp")
             print(f"--> Health <<< Temp : {temp} | Time: {time}")
+        elif msg.topic.endswith("/temperature"):
+            device = data.get("device")
+            temp = data.get("temperature")
+            time = data.get("timestamp")
+            print(f" --> {device} > {temp} > {time}")
 
 
     except json.JSONDecodeError:
         print("INVALID JSON PAYLOAD")
 
-client = mqtt.Client(client_id=CLIENT_ID)
+client = mqtt.Client(
+    callback_api_version=mqtt.CallbackAPIVersion.VERSION2, client_id=CLIENT_ID)
 client.on_connect = on_connect
 client.on_message = on_message
 client.connect(BROKER, PORT, keepalive=60)
