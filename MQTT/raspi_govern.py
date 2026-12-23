@@ -2,7 +2,6 @@ import paho.mqtt.client as mqtt
 import json
 import publisher_question as question_lab
 
-from torch.xpu import device_of
 
 BROKER = "127.0.0.1"
 PORT = 1883
