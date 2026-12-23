@@ -33,6 +33,9 @@ def on_message(client, userdata, msg):
             temp = data.get("temperature_c")
             time = data.get("timestamp")
             print(f" --> {device} > {temp} > {time}")
+        elif msg.topic.endswith("/question"):
+            incoming_payload = data.get('question')
+            print(f" --> {incoming_payload}")
 
 
     except json.JSONDecodeError:
