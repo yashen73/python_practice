@@ -1,5 +1,6 @@
 import paho.mqtt.client as mqtt
 import json
+import publisher_question as question_lab
 
 from torch.xpu import device_of
 
@@ -8,17 +9,18 @@ PORT = 1883
 CLIENT_ID = "pisubcriber01"
 TOPIC = "raspberrypi/sensors/#"
 
+
 def on_connect(client, userdata, flags,  reason_code, properties):
     print(f"Connected with result code {reason_code}")
     client.subscribe(TOPIC, qos=1)
 
 def on_message(client, userdata, msg):
-    print(f"[{msg.topic}] {msg.payload.decode()}")
+
 
     try:
         data = json.loads(msg.payload)
         #Examplet commabnd handling
-        if msg.topic .endswith("/led"):
+        if msg.topic.endswith("/led"):
             state =data.get("state")
             print(f"--> Turn LED {state}")
         elif msg.topic.endswith("/health"):
@@ -28,7 +30,7 @@ def on_message(client, userdata, msg):
             print(f"--> Health <<< Temp : {temp} | Time: {time}")
         elif msg.topic.endswith("/temperature"):
             device = data.get("device")
-            temp = data.get("temperature")
+            temp = data.get("temperature_c")
             time = data.get("timestamp")
             print(f" --> {device} > {temp} > {time}")
 

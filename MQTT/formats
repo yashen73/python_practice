@@ -1,0 +1,11 @@
+publisher question format :
+    {
+        "question" : "check health",
+        "param1" : "zzzzz",
+        "param2" : "xxxx"
+        }
+
+dubscriber question format :
+        {
+        "qeustion" : "check health"
+        }
